@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>自嘲熊固定搭配词库</title>
+<style>
+:root{--bg:#fffaf0;--paper:#fff;--ink:#27221f;--muted:#7b7069;--line:#eadfd2;--accent:#4f7f71;--red:#c95f4f;--yellow:#ffe7a8;--blue:#dff1f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{display:grid;grid-template-columns:260px 1fr 340px;min-height:100vh}.side,.main,.edit{padding:22px}.side{background:#fff3d4;border-right:1px solid var(--line)}.edit{background:#fffdf8;border-left:1px solid var(--line)}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:18px}.bear{width:76px;height:76px}.title h1{font-size:24px;margin:0}.title p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.cat{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:38px;margin:6px 0;padding:8px 10px;border-radius:10px;background:transparent;color:var(--ink);text-align:left}.cat.on{background:var(--accent);color:white}.pill{background:rgba(0,0,0,.08);border-radius:999px;padding:2px 8px;font-size:12px}.cat.on .pill{background:rgba(255,255,255,.22)}
+.top{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:14px}.search,input,select,textarea{border:1px solid var(--line);border-radius:10px;background:white;padding:10px 12px;outline-color:var(--accent)}.btn{border-radius:10px;background:var(--accent);color:white;padding:10px 14px}.btn.alt{background:#efe6da;color:var(--ink)}.btn.bad{background:var(--red);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.cards{display:grid;gap:12px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 8px 20px rgba(61,45,30,.06)}.head{display:flex;justify-content:space-between;gap:12px}.phrase{font-size:20px;margin:0;overflow-wrap:anywhere}.tag{font-size:12px;background:var(--blue);border-radius:999px;padding:4px 8px;white-space:nowrap}.meaning{margin:10px 0;color:#3d3834}.note{margin:8px 0 0;background:#fff5d8;border-radius:10px;padding:10px;color:#604d37;line-height:1.55}.acts{display:flex;gap:8px;margin-top:12px}.small{background:#f0e8dd;border-radius:8px;padding:7px 10px}.small.del{background:#f8ded8;color:#8f3026}
+.edit h2{margin:0 0 6px}.hint{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px}form{display:grid;gap:12px}label{display:grid;gap:6px;font-size:13px;color:#4b4038}textarea{min-height:76px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.empty{color:var(--muted);background:white;border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center}
+@media(max-width:1050px){.app{grid-template-columns:220px 1fr}.edit{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}@media(max-width:720px){.app{display:block}.side,.main,.edit{padding:16px}.top,.stats{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="hero">
+      <svg class="bear" viewBox="0 0 120 120" aria-label="自嘲熊">
+        <circle cx="38" cy="31" r="18" fill="#8a6b52"/><circle cx="82" cy="31" r="18" fill="#8a6b52"/>
+        <circle cx="60" cy="62" r="43" fill="#a98263"/><circle cx="45" cy="55" r="5" fill="#29221d"/><circle cx="75" cy="55" r="5" fill="#29221d"/>
+        <ellipse cx="60" cy="71" rx="19" ry="15" fill="#f5ddbd"/><circle cx="60" cy="66" r="5" fill="#2a211c"/>
+        <path d="M51 77q9 9 18 0" fill="none" stroke="#2a211c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M32 91q28 18 56 0" fill="none" stroke="#6e533f" stroke-width="5" stroke-linecap="round"/>
+        <text x="60" y="111" text-anchor="middle" font-size="10" fill="#6e533f">我又记住一个</text>
+      </svg>
+      <div class="title"><h1>自嘲熊词库</h1><p>固定搭配，今天也在努力假装会了。</p></div>
+    </div>
+    <div id="cats"></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <input id="q" class="search" placeholder="搜索英文、中文、用法或例句">
+      <button class="btn" id="newBtn">新增</button>
+      <button class="btn alt" id="resetBtn">恢复示例</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="total">0</b><span>全部搭配</span></div>
+      <div class="stat"><b id="shown">0</b><span>当前显示</span></div>
+      <div class="stat"><b>15</b><span>用法分类</span></div>
+    </div>
+    <section id="cards" class="cards"></section>
+  </main>
+
+  <section class="edit">
+    <h2 id="formTitle">新增搭配</h2>
+    <p class="hint">数据会自动保存在这个浏览器里。可以导出备份。</p>
+    <form id="form">
+      <input id="id" type="hidden">
+      <label>英文固定搭配<input id="phrase" required placeholder="in all likelihood"></label>
+      <label>中文意思<input id="meaning" required placeholder="很可能"></label>
+      <label>分类<select id="category"></select></label>
+      <label>用法说明<textarea id="usage" placeholder="常作插入语，用于正式表达判断。"></textarea></label>
+      <label>例句<textarea id="example" placeholder="In all likelihood, this debate will continue."></textarea></label>
+      <div class="row"><button class="btn">保存</button><button type="button" class="btn alt" id="clearBtn">清空</button></div>
+    </form>
+    <div class="row" style="margin-top:16px">
+      <button class="btn alt" id="exportBtn">导出</button>
+      <label class="btn alt" style="text-align:center">导入<input id="importFile" type="file" accept="application/json" style="display:none"></label>
+    </div>
+  </section>
+</div>
+
+<script>
+const categories=["表示观点/态度","表示原因/结果","表示目的/意图","表示变化/趋势","表示程度/强调","表示比较/差异","表示时间/顺序","表示行为/操作","表示商业/运营场景","表示问题/解决方案","表示能力/功能","表示关系/影响","表示评价/质量","表示学术/正式表达","表示日常生活场景"];
+const seed=[
+["My view is that ...","我的观点是……","表示观点/态度","用于议论文开头或主体段，直接表达立场。","My view is that constructive dialogue matters."],
+["in favor of my viewpoint","支持我的观点","表示观点/态度","用于引出支持自己立场的理由。","There are many reasons in favor of my viewpoint."],
+["This is because ...","这是因为……","表示原因/结果","用于解释前一句的原因。","This is because people rely on digital tools."],
+["and hence","因此","表示原因/结果","正式连接词，接近 therefore。","The evidence is strong, and hence the claim is convincing."],
+["in all likelihood","很可能","表示程度/强调","作插入语，表达较高可能性。","In all likelihood, this issue will remain controversial."],
+["irrespective of ...","无论……","表示比较/差异","后接名词或名词短语。","Irrespective of age, everyone can benefit from reading."],
+["through the course of this essay","在本文中","表示时间/顺序","用于说明文章将展开论述。","Through the course of this essay, I shall examine both sides."],
+["put forth my points","提出我的观点","表示行为/操作","put forth 表示提出观点、建议或计划。","I shall put forth my points clearly."],
+["lead to thought-provoking discussions","引发发人深省的讨论","表示关系/影响","lead to 后接名词或动名词。","A constructive dialogue can lead to thought-provoking discussions."],
+["prove the validity of the statement","证明该说法的有效性","表示学术/正式表达","validity 表示有效性、合理性。","The research proves the validity of the statement."],
+["the proposition is convincingly justified","该主张得到了令人信服的论证","表示评价/质量","用于总结论证质量。","The proposition is convincingly justified."]
+].map(x=>({id:crypto.randomUUID(),phrase:x[0],meaning:x[1],category:x[2],usage:x[3],example:x[4]}));
+let entries=JSON.parse(localStorage.getItem("bear-vault")||"null")||seed, active="全部", query="";
+const $=s=>document.querySelector(s), cats=$("#cats"), cards=$("#cards"), catSel=$("#category");
+catSel.innerHTML=categories.map(c=>`<option>${c}</option>`).join("");
+function save(){localStorage.setItem("bear-vault",JSON.stringify(entries))}
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function filtered(){let q=query.trim().toLowerCase();return entries.filter(e=>(active==="全部"||e.category===active)&&(!q||`${e.phrase} ${e.meaning} ${e.usage} ${e.example}`.toLowerCase().includes(q)))}
+function renderCats(){cats.innerHTML=["全部",...categories].map(c=>`<button class="cat ${c===active?"on":""}" data-c="${c}"><span>${c}</span><span class="pill">${c==="全部"?entries.length:entries.filter(e=>e.category===c).length}</span></button>`).join("");cats.querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.c;render()})}
+function renderCards(){let list=filtered();$("#total").textContent=entries.length;$("#shown").textContent=list.length;cards.innerHTML=list.length?list.map(e=>`<article class="card"><div class="head"><h3 class="phrase">${esc(e.phrase)}</h3><span class="tag">${esc(e.category)}</span></div><p class="meaning">${esc(e.meaning)}</p>${e.usage?`<p class="note">${esc(e.usage)}</p>`:""}${e.example?`<p class="note">${esc(e.example)}</p>`:""}<div class="acts"><button class="small" onclick="edit('${e.id}')">编辑</button><button class="small del" onclick="del('${e.id}')">删除</button></div></article>`).join(""):`<div class="empty">没有找到。自嘲熊建议你新增一条，然后假装早就会了。</div>`}
+function render(){renderCats();renderCards()}
+function clearForm(){form.reset();$("#id").value="";$("#formTitle").textContent="新增搭配";catSel.value=active==="全部"?categories[0]:active;$("#phrase").focus()}
+function edit(id){let e=entries.find(x=>x.id===id);if(!e)return;$("#id").value=e.id;$("#phrase").value=e.phrase;$("#meaning").value=e.meaning;catSel.value=e.category;$("#usage").value=e.usage||"";$("#example").value=e.example||"";$("#formTitle").textContent="编辑搭配";$("#phrase").focus()}
+function del(id){let e=entries.find(x=>x.id===id);if(e&&confirm(`删除“${e.phrase}”？`)){entries=entries.filter(x=>x.id!==id);save();render();clearForm()}}
+$("#form").onsubmit=e=>{e.preventDefault();let item={phrase:$("#phrase").value.trim(),meaning:$("#meaning").value.trim(),category:catSel.value,usage:$("#usage").value.trim(),example:$("#example").value.trim()};if(!item.phrase||!item.meaning)return;let id=$("#id").value;if(id)entries=entries.map(x=>x.id===id?{...x,...item}:x);else entries=[{id:crypto.randomUUID(),...item},...entries];save();render();clearForm()};
+$("#q").oninput=e=>{query=e.target.value;renderCards()};$("#newBtn").onclick=clearForm;$("#clearBtn").onclick=clearForm;
+$("#resetBtn").onclick=()=>{if(confirm("恢复示例会覆盖当前浏览器里的词库，确定吗？")){entries=seed.map(e=>({...e,id:crypto.randomUUID()}));active="全部";query="";$("#q").value="";save();render();clearForm()}};
+$("#exportBtn").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(entries,null,2)],{type:"application/json"}));a.download="自嘲熊固定搭配词库.json";a.click()};
+$("#importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());entries=data.map((x,i)=>({id:x.id||crypto.randomUUID(),phrase:x.phrase||"",meaning:x.meaning||"",category:categories.includes(x.category)?x.category:categories[0],usage:x.usage||"",example:x.example||""})).filter(x=>x.phrase&&x.meaning);save();render();clearForm()}catch{alert("导入失败，请选择正确的 JSON 文件。")}e.target.value=""};
+render();clearForm();
+</script>
+</body>
+</html>
